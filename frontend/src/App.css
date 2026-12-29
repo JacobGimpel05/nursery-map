@@ -1,0 +1,188 @@
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  padding: 12px 16px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+h2 {
+  margin: 12px 0;
+  font-size: 1.375rem;
+}
+
+h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+p {
+  margin: 4px 0;
+}
+
+input[type='search'] {
+  flex: 1 1 220px;
+  max-width: 420px;
+  min-height: 44px;
+  padding: 0 12px;
+  color: inherit;
+  background: var(--surface);
+  border: 1px solid var(--area-edge);
+  border-radius: 6px;
+  /* 16px stops iPhones zooming in when the box is tapped. */
+  font: inherit;
+  font-size: 16px;
+}
+
+/* Phone first: the map sits above the details. */
+main {
+  display: grid;
+  gap: 16px;
+  padding: 16px;
+}
+
+.map {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.area {
+  cursor: pointer;
+  outline: none;
+}
+
+.area polygon {
+  fill: var(--area);
+  stroke: var(--area-edge);
+  stroke-width: 2;
+}
+
+.area text {
+  fill: var(--ink);
+  font-size: 34px;
+  font-weight: 600;
+  text-anchor: middle;
+  dominant-baseline: middle;
+  pointer-events: none;
+}
+
+.area .area-count {
+  font-size: 44px;
+}
+
+.area.is-dimmed polygon {
+  fill: var(--surface);
+  stroke: var(--line);
+}
+
+.area.is-dimmed text {
+  fill: var(--muted);
+}
+
+.area.is-match polygon {
+  fill: var(--match);
+}
+
+.area:hover polygon,
+.area:focus-visible polygon,
+.area.is-selected polygon {
+  stroke: var(--selected);
+  stroke-width: 8;
+}
+
+aside {
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.row {
+  padding: 12px 0;
+}
+
+.row + .row {
+  border-top: 1px solid var(--line);
+}
+
+ul {
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  min-height: 44px;
+  padding: 4px 8px;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-radius: 4px;
+  font: inherit;
+  text-align: left;
+}
+
+.line strong {
+  font-variant-numeric: tabular-nums;
+}
+
+.line small {
+  display: block;
+}
+
+.line.is-match {
+  background: var(--match-soft);
+}
+
+button {
+  cursor: pointer;
+}
+
+button.line:hover {
+  background: var(--ground);
+}
+
+.link-button {
+  min-height: 44px;
+  padding: 0;
+  color: var(--selected);
+  background: none;
+  border: 0;
+  font: inherit;
+  text-decoration: underline;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+@media (min-width: 800px) {
+  main {
+    grid-template-columns: minmax(0, 1fr) 340px;
+    align-items: start;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .map-area {
+    position: sticky;
+    top: 16px;
+  }
+
+  .map {
+    max-height: calc(100vh - 110px);
+  }
+}

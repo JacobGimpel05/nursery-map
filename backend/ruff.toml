@@ -1,0 +1,3 @@
+# Django class attributes trip this rule by design
+[lint]
+ignore = ["RUF012"]
