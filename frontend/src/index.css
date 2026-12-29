@@ -1,0 +1,30 @@
+:root {
+  --ink: #1d2b26;
+  --muted: #586760;
+  --line: #d5dcd8;
+  --ground: #eef1ef;
+  --surface: #ffffff;
+  --area: #b9d3c4;
+  --area-edge: #5f8872;
+  --match: #f3b63f;
+  --match-soft: #fdf0cf;
+  --selected: #17523a;
+
+  color: var(--ink);
+  background: var(--ground);
+  font-family: system-ui, sans-serif;
+  line-height: 1.45;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--selected);
+  outline-offset: 2px;
+}
